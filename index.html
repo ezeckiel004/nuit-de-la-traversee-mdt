@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Invitation Officielle — Nuit de la Traversée 2026 | La Maison de la Transformation</title>
+    <meta
+      name="description"
+      content="Recevez votre carte d'invitation nominative gratuite pour la Nuit de la Traversée — Jeudi 31 Décembre 2026 dès 20H à Cotonou Sainte-Rita avec le Berger Carlos Amoussou."
+    />
+    <meta property="og:title" content="Ton Invitation VIP — Nuit de la Traversée (31 Déc 2026)" />
+    <meta
+      property="og:description"
+      content="Inscris ton nom et ton numéro pour télécharger immédiatement ta carte d'invitation personnelle. MDT Cotonou Sainte-Rita • 20H–02H."
+    />
+    <meta property="og:image" content="/assets/affiche.jpeg" />
+    <meta name="theme-color" content="#070E24" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Animated Golden Bokeh Canvas Backdrop -->
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-pillars" aria-hidden="true"></div>
+
+    <!-- Screen UI Wrapper (hidden when printing A4 QR mobilization sheets) -->
+    <div class="app-shell no-print">
+      <!-- Top Bar -->
+      <header class="topbar reveal-up" style="--delay: 0.05s">
+        <div class="brand-chip">
+          <span class="brand-logo-plate">
+            <img src="./assets/logo-mdt.png" alt="La Maison de la Transformation" />
+          </span>
+          <div class="brand-meta">
+            <span class="brand-eyebrow">MDT • COTONOU</span>
+            <span class="brand-sub">Invitation Officielle</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-open-qr" class="qr-trigger-btn" title="Afficher le QR Code à faire scanner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z" />
+          </svg>
+          <span>QR à scanner</span>
+        </button>
+      </header>
+
+      <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+          <div class="date-pill reveal-up" style="--delay: 0.12s">
+            <span class="live-dot"></span>
+            <span>JEUDI 31 DÉCEMBRE 2026 • 20H00 – 02H00</span>
+          </div>
+
+          <h1 class="hero-title reveal-up" style="--delay: 0.2s">
+            <span class="hero-kicker">Invitation Personnelle à la</span>
+            <span class="hero-display">NUIT DE LA TRAVERSÉE</span>
+          </h1>
+
+          <p class="hero-lead reveal-up" style="--delay: 0.28s">
+            Ne franchis pas minuit au hasard. Entre ton nom et ton numéro ci-dessous pour recevoir immédiatement
+            <strong>ta carte d’invitation nominative téléchargeable</strong>.
+          </p>
+
+          <!-- Live Countdown to Dec 31, 2026 20:00 WAT -->
+          <div class="countdown-bar reveal-up" style="--delay: 0.34s" id="countdown-bar">
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-days">00</span>
+              <span class="cd-lbl">Jours</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-lbl">Heures</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-mins">00</span>
+              <span class="cd-lbl">Minutes</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-secs">00</span>
+              <span class="cd-lbl">Secondes</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two-column Desktop / Stacked Mobile Content -->
+        <section class="workspace-grid">
+          <!-- Left / Top: Registration Form OR Generated Card Result -->
+          <div class="card-panel glass-card reveal-up" style="--delay: 0.42s">
+            <!-- STEP 1: FORM VIEW -->
+            <div id="form-view">
+              <div class="panel-header">
+                <span class="step-badge">ACCÈS GRATUIT • ENTRÉE LIBRE</span>
+                <h2>Obtiens ta carte d’invité(e)</h2>
+                <p>Remplis ces 2 champs en 5 secondes pour générer ton pass personnel.</p>
+              </div>
+
+              <form id="invite-form" novalidate>
+                <div class="field-group">
+                  <label for="guest-name">Ton Prénom et Nom <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <svg class="field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <input
+                      type="text"
+                      id="guest-name"
+                      name="guestName"
+                      placeholder="Ex : Grâce Houngbédji"
+                      autocomplete="name"
+                      maxlength="42"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="guest-phone">Ton Numéro WhatsApp / Téléphone <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <svg class="field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                      />
+                    </svg>
+                    <input
+                      type="tel"
+                      id="guest-phone"
+                      name="guestPhone"
+                      placeholder="Ex : +229 01 97 00 00 00"
+                      autocomplete="tel"
+                      maxlength="24"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label>Participation prévue</label>
+                  <div class="mode-pills" role="radiogroup" aria-label="Mode de participation">
+                    <label class="mode-option active">
+                      <input type="radio" name="attendanceMode" value="En présentiel (Cotonou)" checked />
+                      <span>📍 En présentiel (Sainte-Rita)</span>
+                    </label>
+                    <label class="mode-option">
+                      <input type="radio" name="attendanceMode" value="En direct YouTube" />
+                      <span>▶ En direct YouTube</span>
+                    </label>
+                  </div>
+                </div>
+
+                <p id="form-error" class="form-error" hidden></p>
+
+                <button type="submit" id="btn-generate" class="cta-gold-btn">
+                  <span class="shimmer-layer" aria-hidden="true"></span>
+                  <span>✨ Recevoir ma carte d’invitation</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- STEP 2: GENERATED DOWNLOADABLE CARD VIEW -->
+            <div id="result-view" hidden>
+              <div class="success-banner">
+                <span class="check-circle">✓</span>
+                <div>
+                  <strong>Ta carte d’invitation est prête !</strong>
+                  <p>Enregistre-la sur ton téléphone pour l’avoir avec toi demain soir.</p>
+                </div>
+              </div>
+
+              <div class="generated-card-stage" id="card-tilt-wrap">
+                <canvas id="invitation-canvas" width="1080" height="1520"></canvas>
+              </div>
+
+              <div class="action-stack">
+                <button type="button" id="btn-download" class="cta-gold-btn">
+                  <span class="shimmer-layer" aria-hidden="true"></span>
+                  <span>⬇ Télécharger ma carte (PNG HD)</span>
+                </button>
+
+                <div class="secondary-actions">
+                  <a id="btn-whatsapp-confirm" href="#" target="_blank" rel="noopener" class="btn-outline-whatsapp">
+                    <span>💬 Confirmer sur WhatsApp</span>
+                  </a>
+                  <button type="button" id="btn-share-friend" class="btn-outline-gold">
+                    <span>📤 Inviter un proche</span>
+                  </button>
+                </div>
+
+                <button type="button" id="btn-reset-form" class="text-link-btn">
+                  ← Générer une autre carte pour un ami ou un membre de ma famille
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right / Bottom: Official Poster & Practical Info -->
+          <aside class="details-panel reveal-up" style="--delay: 0.5s">
+            <div class="poster-showcase glass-card">
+              <div class="poster-frame">
+                <img src="./assets/affiche.jpeg" alt="Affiche Officielle Nuit de la Traversée 31 Déc 2026" loading="eager" />
+              </div>
+
+              <div class="event-highlights">
+                <div class="hl-item">
+                  <span class="hl-icon">🎙</span>
+                  <div>
+                    <span class="hl-label">Hôte &amp; Orateur</span>
+                    <strong class="hl-value">Berger CARLOS AMOUSSOU</strong>
+                  </div>
+                </div>
+
+                <div class="hl-item">
+                  <span class="hl-icon">📍</span>
+                  <div>
+                    <span class="hl-label">Repère exact (MDT – Cotonou)</span>
+                    <strong class="hl-value">Sainte-Rita, La Maison Blanche</strong>
+                    <p class="hl-note">Dans la 2è rue à droite après la station JNP en quittant Wologuèdé.</p>
+                  </div>
+                </div>
+
+                <div class="hl-item">
+                  <span class="hl-icon">✨</span>
+                  <div>
+                    <span class="hl-label">Dress Code de la soirée</span>
+                    <div class="dress-swatches">
+                      <span class="sw sw-blue" title="Bleu Roi"></span>
+                      <span class="sw sw-white" title="Blanc"></span>
+                      <span class="sw sw-gold" title="Or"></span>
+                      <strong class="hl-value">BLEU – BLANC – OR</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hl-item">
+                  <span class="hl-icon">📞</span>
+                  <div>
+                    <span class="hl-label">Infoline &amp; Orientation</span>
+                    <a href="tel:+2290141373741" class="hl-phone">+229 01 41 37 37 41</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© La Maison de la Transformation (MDT – Cotonou) • Nuit de la Traversée • 31 Décembre 2026</p>
+        <div class="footer-tools">
+          <button type="button" id="btn-footer-qr" class="footer-tool-btn">📱 Mode Mobilisateur (QR Code &amp; Tirage Papier)</button>
+          <button type="button" id="btn-export-leads" class="footer-tool-btn" hidden>📥 Exporter contacts (CSV)</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- MOBILIZER QR MODAL (For street evangelism: scan phone directly OR print 6 QR flyers on A4!) -->
+    <div id="qr-modal" class="modal-backdrop no-print" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+        <button type="button" id="btn-close-qr" class="modal-close" aria-label="Fermer">✕</button>
+        <span class="step-badge">OUTIL DE MOBILISATION</span>
+        <h3 id="qr-modal-title">Fais scanner cette invitation</h3>
+        <p class="modal-sub">
+          Présente cet écran à ton invité : en scannant avec son appareil photo, il tombe directement sur cette page pour créer sa carte.
+        </p>
+
+        <div class="qr-white-box">
+          <div id="modal-qr-mount"></div>
+          <span class="qr-scan-caption">SCANNEZ POUR RECEVOIR VOTRE INVITATION</span>
+        </div>
+
+        <div class="url-override-box">
+          <label for="qr-url-input">Lien encodé dans le QR (automatique sur Vercel) :</label>
+          <input type="url" id="qr-url-input" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-print-qr-sheet" class="cta-gold-btn">
+            <span>🖨 Tirer une planche A4 de 6 QR Codes (Noir &amp; Blanc)</span>
+          </button>
+          <button type="button" id="btn-download-qr-png" class="btn-outline-gold">
+            <span>⬇ Télécharger le QR seul (PNG)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRINT-ONLY A4 SHEET (6 Black & White QR Invitation Coupons per A4 sheet when clicking Print!) -->
+    <section id="print-qr-sheet" class="print-only" aria-hidden="true">
+      <div class="print-grid" id="print-grid-mount"></div>
+    </section>
+
+    <script src="./assets/qrcode.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
